@@ -1086,7 +1086,7 @@ function vueReglages() {
   const selNiv = h('select', { class: 'champ menu', 'aria-label': 'Niveau d’analyse par défaut', onchange: () => { S.niveau = selNiv.value === 'auto' ? null : +selNiv.value; store.set('ec_niv', S.niveau); vueReglages(); } },
     h('option', { value: 'auto', selected: !S.niveau }, 'Mon niveau (automatique)'), NIV_ELO.map(e => h('option', { value: e, selected: S.niveau === e }, `${e} elo`)));
   const selNb = h('select', { class: 'champ menu', 'aria-label': 'Parties à analyser automatiquement', onchange: () => { S.nAuto = +selNb.value; store.set('ec_nauto', S.nAuto); autoAnalyse(); majStatut(); } },
-    [30, 100, 300, 1000].map(n => h('option', { value: n, selected: S.nAuto === n }, `Mes ${n} dernières parties`)));
+    [30, 100, 300, 1000, 0].map(n => h('option', { value: n, selected: S.nAuto === n }, n ? `Mes ${n} dernières parties` : 'Toutes mes parties')));
   v.append(h('div', { class: 'reglage' }, h('h3', {}, 'Analyse des parties'),
     h('p', {}, 'Niveau d’analyse : le moteur regarde aussi loin qu’un joueur de ce niveau. Par défaut, c’est ton classement du moment, parce qu’une analyse de niveau 2500 ne t’aiderait pas.'), selNiv,
     h('p', { style: 'margin-top:4px' }, 'Parties analysées automatiquement :'), selNb,
@@ -1310,7 +1310,7 @@ async function migrerRapide() {
 }
 
 /* analyse automatique des dernières parties */
-const recentes = () => PARTIES.filter(g => g.r === 'chess').slice(-S.nAuto);
+const recentes = () => PARTIES.filter(g => g.r === 'chess').slice(S.nAuto ? -S.nAuto : 0); // 0 = toutes les parties
 function prochaineAuto() { return recentes().slice().reverse().find(g => (!S.ana[g.u] || (S.ana[g.u].ty && !S.ana[g.u].ex)) && !S.autoErr[g.u]); }
 function majStatut() {
   const total = recentes().length, faites = recentes().filter(g => S.ana[g.u]).length;
@@ -1318,7 +1318,7 @@ function majStatut() {
   if (S.migr) t = `Mise à jour de tes analyses précédentes : ${S.migr.i} sur ${S.migr.n}. Garde l’appli ouverte.`;
   else if (!S.auto) t = `Analyse automatique désactivée. ${faites} sur ${total} parties récentes analysées.`;
   else if (S.autoEtat && S.autoEtat.n) t = `Analyse en cours : position ${S.autoEtat.i} sur ${S.autoEtat.n}. ${faites} sur ${total} parties récentes analysées.`;
-  else if (faites >= total) t = `Tes ${total} dernières parties sont analysées.`;
+  else if (faites >= total) t = (S.nAuto ? `Tes ${total} dernières parties sont analysées.` : `Toutes tes parties (${total}) sont analysées.`);
   else t = `${faites} sur ${total} parties récentes analysées. L’analyse reprend quand l’appli est ouverte.`;
   $$('.statut-auto').forEach(e => { e.textContent = t; });
 }
