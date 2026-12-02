@@ -15,5 +15,8 @@
     "chess.js": "^1.4.0",
     "esbuild": "^0.28.2",
     "stockfish": "^19.0.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/unbounded": "^5.3.0"
   }
 }
