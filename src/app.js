@@ -43,7 +43,7 @@ const THEMES = {
   bleu: { nom: 'Bleus et gris', det: 'Clair et sobre', meta: '#F2F5FA', puces: ['#F2F5FA', '#2F66D0', '#4F8CF0', '#6B7C99'] },
   violet: { nom: 'Violet pastel', det: 'Version précédente', meta: '#F6F7FC', puces: ['#F6F7FC', '#6A58C8', '#5B8DEF', '#E58EC0'] },
   sombre: { nom: 'Nuit', det: 'Première version', meta: '#0C0E1E', puces: ['#0C0E1E', '#B9A6F8', '#8DB8F6', '#E8A0D2'] },
-  lueur: { nom: 'Lueur', det: 'Verre sombre et lumineux', meta: '#120f30', puces: ['#1c1650', '#ff8a3d', '#8a5cff', '#2fb0ff'] }
+  lueur: { nom: 'Lueur', det: 'Noir, aluminium et carbone', meta: '#0d0e10', puces: ['#0d0e10', '#c9d0da', '#7db4e6', '#d98a4e'] }
 };
 function appliquerTheme(t, memoriser = true) {
   if (!THEMES[t]) t = 'bleu';
