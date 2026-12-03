@@ -549,20 +549,11 @@ details.plat-det summary:after{content:'';width:8px;height:8px;margin-left:8px;b
   --brosse:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,rgba(0,0,0,.05) 1px 2px,transparent 2px 4px);
   color-scheme:dark;
 }
-/* fond : fibre de carbone (tissage), reflet métallique en haut à gauche, vignette ; statique pour rester fluide */
+/* fond : gris noir uni en dégradé, léger reflet métallique, vignette ; statique pour rester fluide */
 :root[data-theme=lueur]{background:#0d0e10}
 :root[data-theme=lueur] body{background:transparent;font-size:16px}
 :root[data-theme=lueur] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(70% 38% at 8% 0%,rgba(220,228,240,.16),transparent 70%),
-    radial-gradient(80% 40% at 100% 100%,rgba(160,175,195,.09),transparent 70%),
-    linear-gradient(27deg,#0f1012 5px,transparent 5px) 0 5px,
-    linear-gradient(207deg,#0f1012 5px,transparent 5px) 10px 0,
-    linear-gradient(27deg,#1b1c1f 5px,transparent 5px) 0 10px,
-    linear-gradient(207deg,#1b1c1f 5px,transparent 5px) 10px 5px,
-    linear-gradient(90deg,#141517 10px,transparent 10px),
-    linear-gradient(#161719 25%,#131416 25%,#131416 50%,transparent 50%,transparent 75%,#1d1e21 75%,#1d1e21);
-  background-color:#101113;background-size:auto,auto,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px,20px 20px}
+  background:radial-gradient(70% 38% at 8% 0%,rgba(220,228,240,.12),transparent 70%),radial-gradient(80% 40% at 100% 100%,rgba(160,175,195,.07),transparent 70%),linear-gradient(180deg,#1a1b1e,#101113 55%,#0a0b0c)}
 :root[data-theme=lueur] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55))}
 :root[data-theme=lueur] .hero h1,:root[data-theme=lueur] h1{font-size:30px;font-weight:500;line-height:1.05}
 :root[data-theme=lueur] h2{font-size:19px;font-weight:500}
